@@ -49,11 +49,7 @@ rule all:
         images_to_generate,
         video_names,
         params["dates_file"],
-        background_images_to_generate
-
-# make monthly videos, run with: snakemake monthly_videos
-rule monthly_videos:
-    input:
+        background_images_to_generate,
         monthly_video_names
 
 # make date json
