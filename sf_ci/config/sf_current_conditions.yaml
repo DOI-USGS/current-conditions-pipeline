@@ -2727,6 +2727,7 @@ layouts:
     source_prefix: "desktop-CONUS_OCONUS-"
     static: true
     video: true
+    monthly_video: false
     usgs_img_pos: [0.98, 0.024]
     usgs_img_width: 0.083
     legend_pos: [0.9, 0.985]
@@ -2809,7 +2810,9 @@ layouts:
     prefix: "ig-static-CONUS_OCONUS-"
     source_prefix: "ig-CONUS_OCONUS-"
     static: true
-    video: true
+    video: false
+    monthly_video: true
+    video_metadata_column: "ig_static_CONUS_OCONUS_monthly_video_file"
     usgs_img_pos: false
     usgs_img_width: false
     legend_pos: [0.870, 0.945]
@@ -2846,6 +2849,10 @@ figure_params:
 
 movie_params:
   frames_shown_per_second: 8
+  movie_frame_rate: 24
+
+ig_movie_params:
+  frames_shown_per_second: 4
   movie_frame_rate: 24
 
 census_data:
