@@ -156,7 +156,7 @@ ig_area_info_df <- area_info_df |>
 
 # Title / legend positions (legend sits beside the CONUS label, over Canada)
 title_pos <- c(x = 0.020, y = 0.985)
-legend_pos <- c(x = 0.870, y = 0.945, width = 0.50)
+legend_pos <- c(x = 0.870, y = 0.945, width = 1667. / 3240.)
 
 # ---- 4. FETCH DAILY DATA ----------------------------------------------------
 
