@@ -214,7 +214,7 @@ def generate_image_list(
             # Get corresponding parquet files
             parquet_list = [
                 parquet_prefix + str(date) + ".parquet"
-                for date in date_list
+                for date in full_date_list
             ]
             # Get list of images that are on s3
             s3_image_list = [
@@ -223,7 +223,7 @@ def generate_image_list(
                     if d in metadata["date"].values
                     else "NA"
                 )
-                for d in date_list
+                for d in full_date_list
             ]
             # list images that aren't on s3
             for j, s3_image in enumerate(s3_image_list):
@@ -251,7 +251,7 @@ def generate_image_list(
                     if d in metadata["date"].values
                     else "NA"
                 )
-                for d in date_list
+                for d in full_date_list
             ]
             # list images that aren't on s3
             for j, s3_image in enumerate(s3_image_list):

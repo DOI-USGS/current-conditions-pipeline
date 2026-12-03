@@ -279,9 +279,9 @@ for i, image_file in enumerate(images_for_static_image_generation[:]):
             "image_make: " + static_images_to_generate[i]
         params:
             figure_params = params["figure_params"],
-            layout_params = params["layouts"][layout]
+            layout_params = params["layouts"][layout_for_static_image_generation[i]]
         input:
-            background_image_file = "images/sf-" + params["layouts"][layout]["source_prefix"][:-1] + "-background.webp",
+            background_image_file = "images/sf-" + params["layouts"][layout_for_static_image_generation[i]]["source_prefix"][:-1] + "-background.webp",
             foreground_image_file = image_file,
             usgs_image_file = "logos/usgs_logo_black.png",
             legend_image_file = "legends/sf-static-legend.png"
