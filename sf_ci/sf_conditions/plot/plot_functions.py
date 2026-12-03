@@ -56,7 +56,7 @@ def setup_boundary(ax, boundary_gdf_proj, state_style):
             joinstyle="round",
         )
 
-def date_text(date):
+def date_text(date, usgs_logo):
     """Makes formatted date text
 
     Parameters
@@ -79,8 +79,10 @@ def date_text(date):
               "Jul", "Aug", "Sep",
               "Oct", "Nov", "Dec"]
     
-    #return months[int(M)-1] + " " + str(int(D)) + ", " + str(int(Y))
-    return months[int(M)-1] + " " + D + ", " + Y + " | Surface Water Conditions |" 
+    if usgs_logo == False:
+        return months[int(M)-1] + " " + D + ", " + Y + " | Surface Water Conditions" 
+    else:
+        return months[int(M)-1] + " " + D + ", " + Y + " | Surface Water Conditions |" 
 
 def plot_data(
     fig,

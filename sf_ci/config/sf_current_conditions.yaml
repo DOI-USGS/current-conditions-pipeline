@@ -2739,6 +2739,89 @@ layouts:
       ha: "right"
       fontweight: "bold"
       fontcolor: "#000000"
+  ig-conus-oconus:
+    figure_dimensions: [5.4, 6.75]
+    geojson:
+    - "data/conus_simplified_mobile.geojson"
+    - "data/ak_simplified_mobile.geojson"
+    - "data/hi_simplified_mobile.geojson"
+    - "data/prvi_simplified_mobile.geojson"
+    - "data/gump_simplified_mobile.geojson"
+    - "data/as_simplified_mobile.geojson"
+    metadata_column: "ig_CONUS_OCONUS_image_file"
+    prefix: "ig-CONUS_OCONUS-"
+    locator_map: false
+    locator_map_loc: false
+    static: false
+    video: false
+    ax_loc:
+    - [0.010, 0.390, 0.980, 0.555]
+    - [0.000, 0.020, 0.575, 0.330]
+    - [0.725, 0.195, 0.285, 0.185]
+    - [0.725, 0.070, 0.285, 0.125]
+    - [0.575, 0.020, 0.150, 0.360]
+    - [0.725, 0.005, 0.285, 0.065]
+    multi:
+    - 1.0
+    - 0.75
+    - 2.0
+    - 2.0
+    - 2.0
+    - 2.0
+    proj:
+    - "EPSG:5070"
+    - "EPSG:3338"
+    - "ESRI:102007"
+    - "EPSG:2866"
+    - "EPSG:8693"
+    - "EPSG:6636"
+    scale_bar:
+    - "upperleft"
+    - "lowerright"
+    - "upperleft"
+    - "upperleft"
+    - "upperleft"
+    - "upperleft"
+    scale_text:
+    - "Conterminous United States"
+    - "Alaska"
+    - "Hawaii"
+    - "Puerto Rico &\nU.S. Virgin Islands"
+    - "Northern\nMariana Islands"
+    - "American Samoa"
+    label_text:
+    - false
+    - false
+    - false
+    - false
+    - "Guam"
+    - false
+    label_text_loc:
+    - false
+    - false
+    - false
+    - false
+    - [0.5, 0.15]
+    - false
+  ig-static-conus-oconus:
+    figure_dimensions: [5.4, 6.75]
+    metadata_column: "ig_static_CONUS_OCONUS_image_file"
+    prefix: "ig-static-CONUS_OCONUS-"
+    source_prefix: "ig-CONUS_OCONUS-"
+    static: true
+    video: true
+    usgs_img_pos: false
+    usgs_img_width: false
+    legend_pos: [0.870, 0.945]
+    legend_scale: 1.0
+    datelabel:
+      fontsize: 12
+      xloc: 0.020
+      yloc: 0.985
+      va: "top"
+      ha: "left"
+      fontweight: "bold"
+      fontcolor: "#000000"
 
 
 figure_params:

@@ -62,12 +62,13 @@ def plot_daily_sf_condition(
     ax_foreground.set_axis_off()
 
     # Add usgs image
-    img_usgs = plt.imread(usgs_image_file)
-    aspect_usgs = img_usgs.shape[1] / img_usgs.shape[0]
-    aspect_usgs_ax = aspect_usgs / (layout_params["figure_dimensions"][0] / layout_params["figure_dimensions"][1])
-    ax_usgs = fig.add_axes([layout_params["usgs_img_pos"][0] - layout_params["usgs_img_width"], layout_params["usgs_img_pos"][1], layout_params["usgs_img_width"], layout_params["usgs_img_width"] / aspect_usgs_ax])
-    ax_usgs.imshow(img_usgs)
-    ax_usgs.set_axis_off()
+    if layout_params["usgs_img_pos"] != False:
+        img_usgs = plt.imread(usgs_image_file)
+        aspect_usgs = img_usgs.shape[1] / img_usgs.shape[0]
+        aspect_usgs_ax = aspect_usgs / (layout_params["figure_dimensions"][0] / layout_params["figure_dimensions"][1])
+        ax_usgs = fig.add_axes([layout_params["usgs_img_pos"][0] - layout_params["usgs_img_width"], layout_params["usgs_img_pos"][1], layout_params["usgs_img_width"], layout_params["usgs_img_width"] / aspect_usgs_ax])
+        ax_usgs.imshow(img_usgs)
+        ax_usgs.set_axis_off()
 
     # Add legend
     img_legend = plt.imread(legend_image_file)
@@ -81,7 +82,7 @@ def plot_daily_sf_condition(
     fig.text(
         layout_params["datelabel"]["xloc"],
         layout_params["datelabel"]["yloc"],
-        date_text(date),
+        date_text(date, layout_params["usgs_img_pos"]),
         fontsize=layout_params["datelabel"]["fontsize"],
         weight=layout_params["datelabel"]["fontweight"],
         color=layout_params["datelabel"]["fontcolor"],
