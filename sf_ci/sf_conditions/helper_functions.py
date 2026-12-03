@@ -277,6 +277,48 @@ def generate_image_list(
     )
 
 
+def generate_monthly_video_list(image_prefix, video_prefix, layout_params, metadata, video_metadata):
+    """Generates the monthly video names and frame lists
+
+    Arguments
+    ----------
+    image_prefix: string
+        folder location and prefix for image files on s3 and local resources
+    video_prefix: string
+        folder location and prefix for video files on s3 and local resources
+    layout_params: dictionary
+        parameters defining the layout style
+    metadata: dataframe
+        daily metadata, every day of a month needs a parquet_file
+    video_metadata: dataframe
+        monthly video metadata, months with "NA" in the video column get made
+
+    Returns
+    -------
+    video_names: list of strings
+        list of the monthly video file names to make
+    video_frame_lists: list of lists of strings
+        list of all frames for each monthly video
+
+    """
+    parquet_dates = set(metadata.loc[~metadata["parquet_file"].isin(["", "NA"]), "date"])
+
+    video_names = []
+    video_frame_lists = []
+    for layout in layout_params.values():
+        if layout["static"] == True and layout["monthly_video"] == True:
+            col = layout["video_metadata_column"]
+            for month in video_metadata.loc[video_metadata[col].isin(["", "NA"]), "month"]:
+                date_list = pd.date_range(month + "-01", periods=pd.Period(month).days_in_month).strftime("%Y-%m-%d").tolist()
+                # skip months missing a parquet for any day
+                if not set(date_list) <= parquet_dates:
+                    continue
+                video_frame_lists += [[image_prefix + layout["prefix"] + date + ".png" for date in date_list]]
+                video_names += [video_prefix + layout["prefix"] + month + ".mp4"]
+
+    return video_names, video_frame_lists
+
+
 def find_start_date(end_date, interval):
     """Uses interval to get start date"""
     num, unit = re.match(r"(\d+)([A-Za-z]+)", interval).groups()
