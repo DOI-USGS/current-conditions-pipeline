@@ -2,7 +2,7 @@ import os
 import yaml
 import numpy as np
 import pandas as pd
-from sf_conditions.helper_functions import generate_image_list, find_start_date
+from sf_conditions.helper_functions import generate_image_list, find_start_date, generate_monthly_video_list
 
 # Read in Parameters from YAML
 with open("config/sf_current_conditions.yaml", "r") as file:
@@ -10,6 +10,12 @@ with open("config/sf_current_conditions.yaml", "r") as file:
 
 # Load metadata and generate list of files to make
 metadata = pd.read_csv(params["s3_url_prefix"] + "metadata/sf_file_metadata.csv", dtype=str, keep_default_na=False)
+
+# Load ig video metadata and generate list of monthly videos to make
+video_metadata = pd.read_csv(params["s3_url_prefix"] + "metadata/sf_ig_video_metadata.csv", dtype=str, keep_default_na=False)
+monthly_video_names, monthly_video_frame_lists = generate_monthly_video_list(
+    params["image_prefix"], params["video_prefix"], params["layouts"], metadata, video_metadata
+)
 
 # Set default date if nothing is specified
 date_of_interest = config.get("date", "2026-03-03")
@@ -44,6 +50,11 @@ rule all:
         video_names,
         params["dates_file"],
         background_images_to_generate
+
+# make monthly videos, run with: snakemake monthly_videos
+rule monthly_videos:
+    input:
+        monthly_video_names
 
 # make date json
 rule make_date_json:
@@ -339,5 +350,41 @@ for i, video_name in enumerate(video_names):
             ffmpeg -y \
             -safe 0 -f concat -i {input.frame_list} \
             -vf "fps={params.fps},pad=iw:iw*9/16:(ow-iw)/2:(oh-ih)/2:color=#ffffff" -pix_fmt yuv420p -vcodec libx264 \
+            {output.outfile}
+            '''
+
+########################################
+#######MONTHLY IG VIDEO GENERATION######
+########################################
+for i, video_name in enumerate(monthly_video_names):
+    # create image list text file with durations for movie
+    rule:
+        name:
+            "monthly animation list:" + video_name
+        params:
+            framerate = params["ig_movie_params"]["frames_shown_per_second"],
+        input:
+            image_list = monthly_video_frame_lists[i][:]
+        output:
+            frame_list = "temp/" + os.path.basename(video_name)[:-4] + ".txt"
+        script:
+            "sf_conditions/plot/generate_frame_list.py"
+
+    # create a movie from the list of generated images, no 16:9 padding (portrait)
+    rule:
+        name:
+            "monthly animate:" + video_name
+        params:
+            fps = params["ig_movie_params"]["movie_frame_rate"],
+        input:
+            image_list = monthly_video_frame_lists[i][:],
+            frame_list = "temp/" + os.path.basename(video_name)[:-4] + ".txt"
+        output:
+            outfile = video_name
+        shell:
+            r'''
+            ffmpeg -y \
+            -safe 0 -f concat -i {input.frame_list} \
+            -vf "fps={params.fps}" -pix_fmt yuv420p -vcodec libx264 \
             {output.outfile}
             '''
