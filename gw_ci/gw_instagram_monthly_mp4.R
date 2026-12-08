@@ -25,7 +25,7 @@ preview_only <- FALSE # TRUE = render first day only, no mp4
 days_per_sec <- 4 # animation speed (daily frames shown per second)
 end_hold_sec <- 2 # seconds to hold on the last day
 video_width <- 1080 # Instagram 4:5 portrait
-video_height <- 1350
+video_height <- video_width * 5/4
 
 # ---- 1. SETUP ---------------------------------------------------------------
 
@@ -137,10 +137,10 @@ ig_viz_cfg <- viz_cfg |>
 ig_placement <- list(
   CONUS = c(x = 0.010, y = 0.390, width = 0.980, height = 0.555),
   AK = c(x = 0.000, y = 0.020, width = 0.575, height = 0.330),
-  HI = c(x = 0.715, y = 0.195, width = 0.285, height = 0.185),
-  PR_VI = c(x = 0.715, y = 0.070, width = 0.285, height = 0.125),
-  GU_MP = c(x = 0.530, y = 0.020, width = 0.150, height = 0.360),
-  AS = c(x = 0.715, y = 0.005, width = 0.285, height = 0.065)
+  HI = c(x = 0.725, y = 0.195, width = 0.285, height = 0.185),
+  PR_VI = c(x = 0.725, y = 0.070, width = 0.285, height = 0.125),
+  GU_MP = c(x = 0.575, y = 0.020, width = 0.150, height = 0.360),
+  AS = c(x = 0.725, y = 0.005, width = 0.285, height = 0.065)
 )
 
 # AK is shown larger than the website's 0.5x so it fills the lower left 
@@ -156,7 +156,7 @@ ig_area_info_df <- area_info_df |>
 
 # Title / legend positions (legend sits beside the CONUS label, over Canada)
 title_pos <- c(x = 0.020, y = 0.985)
-legend_pos <- c(x = 0.870, y = 0.945, width = 1667. / 3240.)
+legend_pos <- c(x = 0.870, y = 0.945, width = 1667 / ig_width) # 1667 = original legend width
 
 # ---- 4. FETCH DAILY DATA ----------------------------------------------------
 
