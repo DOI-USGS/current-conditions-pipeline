@@ -286,5 +286,56 @@ p0_targets <- list(
         "_image_file"), c(p0_desktop_area_name))
       return(image_types)
     }
+  ),
+
+  ##### instagram parameters #####
+  # 4:5 frames are rendered at 3x the 1080 x 1350 Instagram video size
+  tar_target(
+    p0_ig_viz_config_df,
+    p0_viz_config_df |>
+      mutate(
+        # plot_gw_image() reads the canvas size from `desktop_*`
+        desktop_width = 3240,
+        desktop_height = 4050,
+        date_font_size = 30
+      )
+  ),
+  tar_target(
+    p0_ig_area_info_df,
+    {
+      # Where each area sits on the canvas, as fractions of width/height
+      # measured from the bottom-left corner
+      ig_placement <- list(
+        CONUS = c(x = 0.010, y = 0.390, width = 0.980, height = 0.555),
+        AK = c(x = 0.000, y = 0.020, width = 0.575, height = 0.330),
+        HI = c(x = 0.725, y = 0.195, width = 0.285, height = 0.185),
+        PR_VI = c(x = 0.725, y = 0.070, width = 0.285, height = 0.125),
+        GU_MP = c(x = 0.575, y = 0.020, width = 0.150, height = 0.360),
+        AS = c(x = 0.725, y = 0.005, width = 0.285, height = 0.065)
+      )
+      # AK is shown larger than the website's 0.5x so it fills the lower left
+      ig_scale_factors <- c(CONUS = 1, AK = 0.75, HI = 2, PR_VI = 2, GU_MP = 2, AS = 2)
+
+      p0_area_info_df |>
+        mutate(
+          placement_params = ig_placement[name],
+          scale_factor = unname(ig_scale_factors[name]),
+          # Wrap the long PR/VI label onto two lines so it fits the right column
+          full_name = if_else(
+            name == "PR_VI",
+            list("Puerto Rico &\nU.S. Virgin Islands"),
+            full_name
+          )
+        )
+    }
+  ),
+  tar_target(
+    # Title and legend positions, as fractions of canvas width/height
+    p0_ig_title_legend_pos,
+    list(
+      title = c(x = 0.020, y = 0.985),
+      # 1667 = original legend width in px
+      legend = c(x = 0.870, y = 0.945, width = 1667 / p0_ig_viz_config_df$desktop_width)
+    )
   )
 )
