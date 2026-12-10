@@ -207,6 +207,35 @@ gw_update_metadata:
     - computational_tools
     - production
 
+# ---------- gw monthly instagram video ----------
+gw_instagram_monthly:
+  stage: render
+  image:
+    name: $IMAGE
+  rules:
+    - if: '$PIPELINE_MODE == "gw_monthly"'
+    # manual run from push
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: manual
+    - when: never
+  needs: []
+  timeout: 1h
+  script:
+    - echo "PIPELINE_MODE=${PIPELINE_MODE}"
+    - echo "CI_PIPELINE_SOURCE=${CI_PIPELINE_SOURCE}"
+    # Encode last month's daily Instagram frames, or IG_MONTH (MM_YYYY) if set
+    - pixi run Rscript gw_ci/gw_instagram_monthly_mp4.R ${IG_MONTH}
+    - pixi run aws s3 sync artifacts/ s3://water-visualizations-prod-website/visualizations/current_conditions/groundwater/videos/instagram/ --exclude "*" --include "gw-instagram-*.mp4"
+    - pixi run aws s3 cp artifacts/gw_instagram_videos.csv s3://water-visualizations-prod-website/visualizations/current_conditions/groundwater/metadata/gw_instagram_videos.csv
+  artifacts:
+    paths:
+      - artifacts/gw-instagram-*.mp4
+      - artifacts/gw_instagram_videos.csv
+  tags:
+    - water
+    - computational_tools
+    - production
+
 # ---------- sf active sites ----------
 sf_shard_prep:
   stage: active_sites
