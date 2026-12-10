@@ -749,6 +749,20 @@ p3_targets <- list(
   #   )
   # ),
 
+  ###### Instagram images ######
+  # Instagram CONUS_OCONUS frames config
+  tar_target(
+    p3_instagram_CONUS_OCONUS_gw_pngs_config,
+    tibble(
+      date = p1_date_incomplete[["date"]],
+      local_image_type = paste0(
+        p0_local_image_type_prefix,
+        p0_ig_image_type
+      ),
+      local_image_file = p3_instagram_CONUS_OCONUS_gw_pngs
+    )
+  ),
+
   # full newly generated png config
   tar_target(
     p3_new_gw_images_config,
@@ -757,7 +771,8 @@ p3_targets <- list(
               p3_desktop_lower_48_gw_webps_config,
               p3_mobile_CONUS_AK_HI_territories_gw_webps_config,
               p3_mobile_lower_48_gw_webps_config,
-              p3_static_CONUS_OCONUS_gw_pngs_config
+              p3_static_CONUS_OCONUS_gw_pngs_config,
+              p3_instagram_CONUS_OCONUS_gw_pngs_config
               # , p3_static_lower_48_gw_pngs_config
               ) |>
       mutate(

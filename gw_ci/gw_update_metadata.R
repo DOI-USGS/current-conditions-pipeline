@@ -46,7 +46,8 @@ expected_CONUS_OCONUS_webp_images <-
 
 expected_png_images <-
   c(
-    "desktop_static_CONUS_OCONUS_image_file" = "gw-static-CONUS_OCONUS"
+    "desktop_static_CONUS_OCONUS_image_file" = "gw-static-CONUS_OCONUS",
+    "instagram_CONUS_OCONUS_image_file" = "gw-instagram-CONUS_OCONUS"
   )
 
 lower48_states <- c(state.abb[!state.abb %in% c("AK", "HI")], "DC")
