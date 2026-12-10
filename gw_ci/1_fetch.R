@@ -48,12 +48,20 @@ p1_targets <- list(
       date_tibble <- dplyr::tibble(
         date = seq.Date(min(p0_interval_start_dates), p0_yesterday_date, by = 1)
       ) |>
-        dplyr::left_join(p1_metadata, by = "date") |>
+        dplyr::left_join(p1_metadata, by = "date")
+
+      # Add the Instagram column if the metadata isn't tracking it yet
+      if (!p0_ig_image_type %in% names(date_tibble)) {
+        date_tibble[[p0_ig_image_type]] <- NA_character_
+      }
+
+      date_tibble |>
         # Determine completeness by all image files for a given date documented
-        # as existing on s3
+        # as existing on s3. Instagram frames are excluded, since dates before
+        # they were added will never have one
         dplyr::mutate(
           complete = if_all(
-            .cols = matches("_image_file$"),
+            .cols = matches("_image_file$") & !all_of(p0_ig_image_type),
             .fns = ~ !is.na(.)
           )
         )

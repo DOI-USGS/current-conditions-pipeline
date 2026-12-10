@@ -289,6 +289,11 @@ p0_targets <- list(
   ),
 
   ##### instagram parameters #####
+  # Metadata column tracking the daily Instagram frames
+  tar_target(
+    p0_ig_image_type,
+    "instagram_CONUS_OCONUS_image_file"
+  ),
   # 4:5 frames are rendered at 3x the 1080 x 1350 Instagram video size
   tar_target(
     p0_ig_viz_config_df,
