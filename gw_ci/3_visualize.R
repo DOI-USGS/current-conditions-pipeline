@@ -2,6 +2,7 @@ tar_source('3_visualize/src/mapping_utils.R')
 tar_source('3_visualize/src/locator_map.R')
 tar_source('3_visualize/src/landscape_condensed.R')
 tar_source('3_visualize/src/movie_utils.R')
+tar_source('3_visualize/src/instagram_utils.R')
 
 p3_targets <- list(
   ##### Generate image files for incomplete dates #####
