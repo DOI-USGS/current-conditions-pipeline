@@ -415,7 +415,86 @@ p3_targets <- list(
   #   ),
   #   format = "file"
   # ),
-  
+
+  ###### Instagram CONUS + OCONUS ######
+  # Instagram background webp, used to build the daily Instagram frames
+  tar_target(
+    p3_instagram_CONUS_OCONUS_bkgd_webp,
+    {
+      out <- file.path(
+        p0_local_image_file_dir,
+        sprintf("gw-%s-%s-background.webp", "instagram", p0_desktop_area_name)
+      )
+      # Download the background from S3 if it exists; otherwise create it.
+      if (!download_gw_bkgd_if_exists(out, p0_s3_prod_URL,
+                                      p0_remote_image_file_template)) {
+        plot_gw_image(
+          gw_parquet_file = NA_character_,
+          date = p0_yesterday_date,
+          area_name = p0_desktop_area_name,
+          area_info_df = p0_ig_area_info_df,
+          area_sf = p2_areas_sf_high_simp_list,
+          extent_info = p2_areas_high_simp_extents_df,
+          palette = p0_viz_gw_pal,
+          viz_cfg = p0_ig_viz_config_df,
+          scale_cfg = p0_gw_binned_scales,
+          state_lookup = p2_state_lookup,
+          locator_map_png = NULL,
+          image_screen_type = "desktop",
+          layer_mode = "background",
+          output_format = "webp",
+          transparent_bg = TRUE,
+          output_template = out
+        )
+      }
+      out
+    },
+    format = "file"
+  ),
+
+  # Instagram 4:5 frames. The foreground is drawn to a temporary webp so it
+  # isn't synced to S3, then combined with the background, title, and legend
+  tar_target(
+    p3_instagram_CONUS_OCONUS_gw_pngs,
+    {
+      frgd_webp <- plot_gw_image(
+        gw_parquet_file = p2_gw_clean_parquets,
+        date = p1_date_incomplete[["date"]],
+        area_name = p0_desktop_area_name,
+        area_info_df = p0_ig_area_info_df,
+        area_sf = p2_areas_sf_high_simp_list,
+        extent_info = p2_areas_high_simp_extents_df,
+        palette = p0_viz_gw_pal,
+        viz_cfg = p0_ig_viz_config_df,
+        scale_cfg = p0_gw_binned_scales,
+        state_lookup = p2_state_lookup,
+        locator_map_png = NULL,
+        image_screen_type = "desktop",
+        layer_mode = "foreground",
+        output_format = "webp",
+        transparent_bg = TRUE,
+        output_template = tempfile(fileext = ".webp")
+      )
+      out <- plot_gw_instagram_png(
+        gw_bkgd_img = p3_instagram_CONUS_OCONUS_bkgd_webp,
+        gw_frgd_img = frgd_webp,
+        date = p1_date_incomplete[["date"]],
+        legend_path = p1_desktop_legend_svg,
+        viz_cfg = p0_ig_viz_config_df,
+        title_legend_pos = p0_ig_title_legend_pos,
+        area_name = p0_desktop_area_name,
+        output_template = file.path(
+          p0_local_image_file_dir,
+          basename(p0_remote_image_file_template)
+        )
+      )
+      unlink(frgd_webp)
+      out
+    },
+    pattern = map(p1_date_incomplete, p2_gw_clean_parquets),
+    format = "file"
+  ),
+
   ##### Generate legend images #####
   # Export svg of each legend marker with same dimensions for website build
   tar_target(
